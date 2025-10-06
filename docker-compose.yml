@@ -1,0 +1,33 @@
+services:
+  flask-app:
+    build: .
+    restart: always
+
+    ports:
+      - "5001:5000"
+    volumes:
+      - ${PWD}:/app
+    environment:
+      FLASK_ENV: development
+      DATABASE_URL: postgresql://laetitia:postgre123@db:5432/mydb
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: laetitia
+      POSTGRES_PASSWORD: postgre123
+      POSTGRES_DB: mydb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - "8001:8080"
+
+volumes:
+  pgdata:

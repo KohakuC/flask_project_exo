@@ -1,0 +1,26 @@
+/* Personnalisation du body */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 60px;
+    color: #343a40;
+}
+
+/* Centre le titre avec une couleur Bootstrap */
+h1 {
+    text-align: center;
+    color: #0d6efd; /* Bleu Bootstrap */
+    margin-bottom: 40px;
+}
+
+/* Navigation : utilise les utilitaires Bootstrap mais on ajoute un espacement */
+nav ul {
+    justify-content: center; /* centre horizontalement */
+    gap: 30px; /* espace entre les liens */
+}
+
+/* Pour les liens dans la nav, on ajoute un hover personnalisé */
+nav ul li a:hover {
+    text-decoration: underline;
+    color: #0a58ca; /* Bleu Bootstrap foncé au hover */
+}
