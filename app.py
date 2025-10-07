@@ -4,7 +4,8 @@ import psycopg2
 from sqlalchemy import text
 import os
 import hashlib
-
+import ollama
+import local_llm
 
 app = Flask(__name__)
 
@@ -84,7 +85,9 @@ def upload_personnage():
         file.save(filepath)
         
         # Enregistrement de l'image dans la base de données
-        image_db = Images(filename=file.filename, hash=file_hash)
+        desc = local_llm.get_description(filepath)
+        app.logger.info("Description -------> " + desc )
+        image_db = Images(filename=file.filename, hash=file_hash, biography=desc)
         db.session.add(image_db)
         db.session.commit()
 
@@ -95,8 +98,9 @@ def upload_personnage():
 def galerie():
     images = []
     try:
-        images = os.listdir(app.config['UPLOAD_FOLDER'])
+        #images = os.listdir(app.config['UPLOAD_FOLDER'])
         images = [img for img in images if img.lower().endswith(('.png', '.jpg', '.jpeg', '.gif', '.webp'))]
+        images = Images.query.all() # Recover images and story from DB
     except FileNotFoundError:
         pass
     return render_template('galerie.html', images=images)
