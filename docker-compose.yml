@@ -2,17 +2,27 @@ services:
   flask-app:
     build: .
     restart: always
-
-    ports:
-      - "5001:5000"
+    links:
+      - ai:ai
+    ports: 
+    - "5001:5000"
     volumes:
       - ${PWD}:/app
     environment:
       FLASK_ENV: development
       DATABASE_URL: postgresql://laetitia:postgre123@db:5432/mydb
+      OLLAMA_HOST: ai:11434
     depends_on:
       - db
 
+  ai:
+    restart: always
+    image: ollama/ollama
+    volumes: 
+    - ollama_models:/root/.ollama
+    ports: 
+    - "11434:11434"
+      
   db:
     image: postgres:15
     restart: always
@@ -31,3 +41,4 @@ services:
 
 volumes:
   pgdata:
+  ollama_models:

@@ -14,6 +14,9 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://laetitia:postgre123@db:5432/mydb'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
+OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://ai:11434")
+client = ollama.Client(host=OLLAMA_HOST)
+client.pull("gemma3:4b")
 
 # Initialising the SQLAlchemy extension with Flask
 db = SQLAlchemy(app)
