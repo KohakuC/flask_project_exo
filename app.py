@@ -5,20 +5,13 @@ from sqlalchemy import text
 import os
 import hashlib
 
+
 app = Flask(__name__)
 
 UPLOAD_FOLDER = 'static/uploaded_images/'
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://laetitia:postgre123@db:5432/mydb'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-
-
-# Récupèrer l’image dans le formulaire POST
-# Calculer le hash SHA-256 via hashlib sur le contenu envoyé (bytes)
-# Vérifier si ce hash existe déjà dans la table Images
-    # Si oui : refuser l’upload et renvoier un message d’erreur
-    # Sinon : sauvegarder le fichier sur le disque ET ajouter une ligne dans la base Images (filename + hash)
-
 
 
 # Initialising the SQLAlchemy extension with Flask
@@ -68,6 +61,7 @@ def index():
 def new_personnage():
     return render_template('new_personnage.html')
 
+
 @app.route('/upload_personnage', methods=['POST'])
 def upload_personnage():
     if 'image' not in request.files:
@@ -82,7 +76,7 @@ def upload_personnage():
 
         # Vérifier dans la BDD si une image existe déjà avec ce hash
         if Images.query.filter_by(hash=file_hash).first():
-            return "Image déjà présente dans la base !", 400
+            return "Image already added!", 400, {"Refresh": "1; new_personnage"}
 
         # Repositionner le curseur du fichier pour la sauvegarde sur disque
         file.stream.seek(0)
@@ -94,7 +88,7 @@ def upload_personnage():
         db.session.add(image_db)
         db.session.commit()
 
-        return redirect(url_for('index'))
+        return "Image downloaded!", {"Refresh": "1; new_personnage"}
     return "Upload error", 400
 
 @app.route('/galerie')
