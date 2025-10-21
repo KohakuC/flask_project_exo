@@ -7,6 +7,9 @@ import hashlib
 import ollama
 import local_llm
 
+import json
+
+
 app = Flask(__name__)
 
 UPLOAD_FOLDER = 'static/uploaded_images/'
@@ -37,7 +40,7 @@ class Images(db.Model):
     biography = db.Column(db.TEXT, nullable=True)
 
     def __repr__(self):
-        return f'<Images {self.filename}>'
+        return f'{self.filename}'
 
 
 def image_hash(image_path):
@@ -89,8 +92,8 @@ def upload_personnage():
         
         # Enregistrement de l'image dans la base de données
         desc = local_llm.get_description(filepath)
-        app.logger.info("Description -------> " + desc )
-        image_db = Images(filename=file.filename, hash=file_hash, biography=desc)
+
+        image_db = Images(filename=file.filename, hash=file_hash, biography=desc.summary)
         db.session.add(image_db)
         db.session.commit()
 

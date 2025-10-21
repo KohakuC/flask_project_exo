@@ -1,6 +1,7 @@
 import ollama
 from pydantic import BaseModel
 from typing import Optional
+import json
 
 class StoryOutput(BaseModel):
   summary: str
@@ -26,5 +27,5 @@ def get_description(chemin_vers_image:str) -> str :
     options={'temperature': 1.0},  # Set temperature between 0.7 and 1.0 for more inventivity output
   )
 
-  story_output = StoryOutput.model_validate_json(response.message.content)
+  story_output = StoryOutput.model_validate_json(json.dumps(json.loads(response.message.content)))
   return story_output

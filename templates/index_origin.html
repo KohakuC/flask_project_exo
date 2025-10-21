@@ -1,0 +1,17 @@
+{% include 'header.html' %}
+
+<title>Home page</title>
+
+<body>
+  <div class="container">
+    <h1>Welcome to the character gallery</h1>
+    <nav>
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('new_personnage') }}">Adding a new character</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('galerie') }}">View the photo gallery</a></li>
+      </ul>
+    </nav>
+  </div>
+</body>
+
+</html>

@@ -1,40 +1,147 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Character gallery</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+{% include 'header.html' %}
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>"We're all stories, in the end. Just make it a good one."</title>
+
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d46c11",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#181411",
+                    },
+                    fontFamily: {
+                        "display": ["Newsreader", "serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
 </head>
-<body>
-    <div class="container my-4">
-        <h1 class="mb-4">Character gallery</h1>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 sm:px-10 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#393028] px-4 sm:px-10 py-3">
+<div class="flex items-center gap-4 text-white">
+<div class="size-6 text-primary">
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">"We're all stories, in the end. Just make it a good one."</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9"></div>
+<div class="flex gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/80 transition-colors">
+<span class="truncate">Upload Image</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#393028] text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#4a3f33] transition-colors">
+<span class="truncate">My Stories</span>
+</button>
+</div>
 
-        {% if images %}
-            <div class="row row-cols-1 row-cols-md-3 g-4">
-                {% for image in images %}
-                    <div class="col">
-                        <div class="card" style="width: 18rem;"> 
-                            <img src="{{ url_for('static', filename='uploaded_images/' + image.filename)}}"
-                                 class="card-img-top" alt="Character photo">   
-                            <div class="card-body">
-                                <h5 class="card-title">{{ image }}</h5>
-                                <p class="card-text">{{ image.biography }}</p>
-                                <a href="#" class="btn btn-primary">View Details</a>
-                            </div>
-                        </div>
-                    </div>
-                {% endfor %}
-            </div>
-        {% else %}
-            <p>No photo available for the moment</p>
-        {% endif %}
 
-        <p class="mt-4"><a href="{{ url_for('index') }}" class="btn btn-secondary">Go back to the home page</a></p>
-    </div>
-
-    <!-- Bootstrap JS Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+</header>
+<main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-4">
+<div class="flex flex-col gap-3 pb-3 bg-[#F5DEB3] rounded-lg border-4 border-[#FFD700] shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-sm" data-alt="A knight facing a fierce dragon in a volcanic cavern." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAZAGUCKfpGA7cYXtn3OPx-ouDZrswkJd8nqEyIhsfPUoCTF2wbcawkz2SATGDW3VQF7IbJat5sPywCtl6SzKNtDVho934cBHrTXgTX_kjJtinSKCLZWrNAa15xMLlPvxpGlSKliZc4QMYtWjriGUN-N47t5ALHvs1czHPE6M7uP76lSNsN38zIYkXQpZyi85JLxckuXifdyNgtAA6rN_EE6Nev2J7SK2yL_CR2mV5YrYsUyFkmyZ9dM82dbWG_Pf0Ofqc1u-FAcXM");'></div>
+<div class="p-4">
+<p class="text-[#704214] text-lg font-bold leading-normal mb-2">The Dragon's Demise</p>
+<p class="text-[#704214] text-base font-normal leading-relaxed">
+                                    In the heart of the volcanic peaks, the great red dragon, Ignis, met his end, not by a knight's sword, but by the cunning of a lone sorceress who turned his own fire against him.
+                                </p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-[#F5DEB3] rounded-lg border-4 border-[#FFD700] shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-sm" data-alt="Crystal towers shimmering under a waterfall in a lost city." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDSsVi8OrM5Y1-eP9X0_spGNkOsOUkiQBi91JN_nn2gimAUicpZX02w6ijVO5dnXp2Nz4D7m8vj2QdlFiSg-hVCmiQ3W78Ju9ac8XORg9i5rML9ODIII782ALKTwgQF7UDqyzy6RfyasvFIZg40n3mOkqhhPM45CG6IajO6Qrd0qpT5ZmQr3Y3D8vj47bUG5EqpAR4xt4bFYMG917S_fIFN_MRGsrcsInN4NN6h7OEBl1OAusIBdPw290fqieM6amFrGtA7xasGLhY");'></div>
+<div class="p-4">
+<p class="text-[#704214] text-lg font-bold leading-normal mb-2">The Lost City of Eldoria</p>
+<p class="text-[#704214] text-base font-normal leading-relaxed">
+                                    Hidden for centuries, the city of Eldoria was a marvel of crystal towers and shimmering waterfalls, a testament to a forgotten civilization powered by ancient magic.
+                                </p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-[#F5DEB3] rounded-lg border-4 border-[#FFD700] shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-sm" data-alt="An ancient forest with trees glowing with an ethereal light." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBAYNNIkFoscoU11po0rrHU_9tjdOlilnZIEFwoyzzszYofMtFeTXefpx0AiOWvPpc4qCFlTEzHPRFSPNbhc8F-ycDfDYk7D55oYet1Q1IaUsAaM1ccnZsEsiXLlJUI9Edp5v7HDzM7EW7bscCwchYcH6oSUzgmuUzTAYnbwMKyWeWNGZTwOD6yqa-XY8iH2g5A_QNo1pcpKURJmeHkmWTmTkM4aC_SgZNUTtxjnSqhUID-tpjR1N85xwPoO864hGYPeQ8HMPwMgMo");'></div>
+<div class="p-4">
+<p class="text-[#704214] text-lg font-bold leading-normal mb-2">The Enchanted Forest</p>
+<p class="text-[#704214] text-base font-normal leading-relaxed">
+                                    The ancient forest whispered secrets to those who listened, its trees glowing with an ethereal light that guided lost travelers to safety, or deeper into its mysteries.
+                                </p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-[#F5DEB3] rounded-lg border-4 border-[#FFD700] shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-sm" data-alt="A sorcerer casting a powerful spell, bending reality." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHJOWicNC7_xdN7271wB6z9riMYmlwraEhnKjkeBYhfuJDFhloDLM50cKDg94nPZ4rFDxzKF-xi56ZgEAm3CwdF0Zw-OTenYNd47aWqL6zpl2nepXJGvSqucGz1yvyKoU0RFSsq37Qv-WudEW_N_MewOsdI0Xhyu_ii7lCUC6stx20Co672IeGBGoyBQAdOqzucADWslq90ekKtImCcDVD1Rf0QCsG2OJHJ5HyI7fMG7cVKNgtUcf_bqmL0JAnZ8haHQ1F1ChFIlY");'></div>
+<div class="p-4">
+<p class="text-[#704214] text-lg font-bold leading-normal mb-2">The Sorcerer's Spell</p>
+<p class="text-[#704214] text-base font-normal leading-relaxed">
+                                    With a flick of his wrist, the sorcerer unleashed a torrent of arcane energy, a spell so powerful it could bend the very fabric of reality to his will.
+                                </p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-[#F5DEB3] rounded-lg border-4 border-[#FFD700] shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-sm" data-alt="A majestic griffin soaring high above mountain peaks." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAR8IDdDBjxHEc0PJLfhhbxh2jI7C8T_cOfKjmMtZmIVMkKJVn8NTa6DauTbSHqLKTNjkVmZkdUq8JvbsMAtq19vvxrLe2F1hEWF-r06xaw28DOX9fVc1f53PRPBDpzOtdDLIOP1Avbcs_izBClX4jWw1BH2cojS34Ve_GoOfG_Fmb9YuIJlZqsan_JW80PJP5y9sngqD9_6dhF_E4SD_hM6Mx3Ed23aY47TaN_yanp8SZIAm4q-JfHBnwKG8bbUl64cnjE_uBJvZA");'></div>
+<div class="p-4">
+<p class="text-[#704214] text-lg font-bold leading-normal mb-2">The Griffin's Flight</p>
+<p class="text-[#704214] text-base font-normal leading-relaxed">
+                                    Soaring high above the clouds, the griffin surveyed its domain, a majestic creature of myth and legend, its cry echoing across the mountains.
+                                </p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-[#F5DEB3] rounded-lg border-4 border-[#FFD700] shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-sm" data-alt="A knight in gleaming armor on a quest." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBOqAF5xoBMoiNQCGC80-L4NNmxniWZRk22xs3wj831tDNzSfDVh4ER5v5S9tJrOykvr-nMYF3RaprS6QAP5BFpeGrlQk15Py8q1BkcP3O6bvArK8ZXOJnVzCG1D3gtPtR8K0Nkhbck5Q_olxbQQkzwoSZ48btEP547sc6dC31-7-M5L8jIGeCyly3liJAMjcS7Gb9A15L7sS3CtUQZ5caLpgTADkg-EuKluVWq8coXlA0D58jm8CRvZI5As1JE5C8bREySwIxjxKE");'></div>
+<div class="p-4">
+<p class="text-[#704214] text-lg font-bold leading-normal mb-2">The Knight's Quest</p>
+<p class="text-[#704214] text-base font-normal leading-relaxed">
+                                    Sir Gideon rode forth, his armor gleaming in the sun, on a quest to rescue the princess from the clutches of the Shadow King.
+                                </p>
+</div>
+</div>
+</main>
+<div class="flex items-center justify-center p-4">
+<a aria-label="Previous page" class="flex size-10 items-center justify-center text-white hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">west</span>
+</a>
+<a class="text-sm font-bold leading-normal tracking-[0.015em] flex size-10 items-center justify-center text-white rounded-full bg-[#393028]" href="#">1</a>
+<a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-white rounded-full hover:bg-[#393028]/50 transition-colors" href="#">2</a>
+<a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-white rounded-full hover:bg-[#393028]/50 transition-colors" href="#">3</a>
+<a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-white rounded-full hover:bg-[#393028]/50 transition-colors" href="#">4</a>
+<a aria-label="Next page" class="flex size-10 items-center justify-center text-white hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">east</span>
+</a>
+</div>
+</div>
+</div>
+<footer class="flex flex-col gap-6 px-5 py-10 text-center border-t border-solid border-t-[#393028]">
+<div class="flex flex-wrap items-center justify-center gap-6">
+<a class="text-[#b9aa9d] text-base font-normal leading-normal min-w-40 hover:text-white transition-colors" href="#">About</a>
+<a class="text-[#b9aa9d] text-base font-normal leading-normal min-w-40 hover:text-white transition-colors" href="#">Contact</a>
+<a class="text-[#b9aa9d] text-base font-normal leading-normal min-w-40 hover:text-white transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-wrap justify-center gap-4">
+<a aria-label="Facebook" href="#">
+<span class="material-symbols-outlined text-[#b9aa9d] hover:text-white transition-colors">social_leaderboard</span>
+</a>
+<a aria-label="Twitter" href="#">
+<svg aria-hidden="true" class="w-6 h-6 text-[#b9aa9d] hover:text-white transition-colors" fill="currentColor" viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+</a>
+<a aria-label="Instagram" href="#">
+<svg aria-hidden="true" class="w-6 h-6 text-[#b9aa9d] hover:text-white transition-colors" fill="currentColor" viewbox="0 0 24 24"><path clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm3.228 7.646a.75.75 0 0 1 .022 1.06l-4.25 4.5a.75.75 0 0 1-1.082.022l-2.25-2.25a.75.75 0 1 1 1.06-1.06l1.72 1.72 3.72-3.96a.75.75 0 0 1 1.06-.022z" fill-rule="evenodd"></path></svg>
+</a>
+</div>
+<p class="text-[#b9aa9d] text-base font-normal leading-normal">© 2024 The Storyteller's Archives. All rights reserved.</p>
+</footer>
+</div>
+</div>
+</body></html>
